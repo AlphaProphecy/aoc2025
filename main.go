@@ -1,7 +1,8 @@
 package main
 
 import (
-	day1 "aoc2025/day1"
+	"aoc2025/day1"
+	"aoc2025/day2"
 	"fmt"
 	"os"
 )
@@ -20,6 +21,8 @@ func getOperation(program string) (func(string), error) {
 		return day1.Part1, nil
 	case "day1_p2":
 		return day1.Part2, nil
+	case "day2_p1":
+		return day2.Part1, nil
 	default:
 		return nil, fmt.Errorf("unknown program specified")
 	}
