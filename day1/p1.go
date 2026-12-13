@@ -1,4 +1,4 @@
-package aoc2025
+package day1
 
 import (
 	"fmt"
@@ -6,12 +6,10 @@ import (
 	"strings"
 )
 
-func pmod(x int, b int) int {
-	return (x%b + b) % b
-}
-
 func Part1(input string) {
 	var dial int64 = 50
+
+	pointedAt0 := 0
 
 	for i, line := range strings.Split(input, "\n") {
 		if len(line) < 2 {
@@ -35,8 +33,13 @@ func Part1(input string) {
 			return
 		}
 
-		dial = int64(pmod(int(dial), 100))
+		dial = int64(pmod(int(dial), dialSize))
+
+		if dial == 0 {
+			pointedAt0++
+		}
 	}
 
 	fmt.Println(strconv.FormatInt(dial, 10))
+	fmt.Println("Pointed at 0:", pointedAt0)
 }

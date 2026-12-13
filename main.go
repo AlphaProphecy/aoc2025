@@ -16,8 +16,10 @@ func readWholeFileToString(path string) (string, error) {
 
 func getOperation(program string) (func(string), error) {
 	switch program {
-	case "day1":
+	case "day1_p1":
 		return day1.Part1, nil
+	case "day1_p2":
+		return day1.Part2, nil
 	default:
 		return nil, fmt.Errorf("unknown program specified")
 	}

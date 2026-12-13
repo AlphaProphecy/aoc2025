@@ -1,4 +1,4 @@
-package aoc2025
+package day1
 
 import (
 	"fmt"
@@ -23,25 +23,25 @@ func Part2(input string) {
 			fmt.Println("Failed to parse integer on line " + strconv.FormatInt(int64(i), 10) + ": " + line)
 		}
 
+		start := dial
+
 		switch direction {
 		case "R":
 			dial += value
+			pointedAt0 += int(dial / dialSize)
 		case "L":
+			if start == 0 {
+				pointedAt0 += int(value / dialSize)
+			} else if value >= start {
+				pointedAt0 += 1 + int((value-start)/dialSize)
+			}
 			dial -= value
 		default:
 			fmt.Println("invalid direction found: " + direction)
 			return
 		}
 
-		if dial >= 100 {
-			pointedAt0 += int(dial / 100)
-		}
-
-		if dial < 0 {
-			pointedAt0 += int((-dial + 99) / 100)
-		}
-
-		dial = int64(pmod(int(dial), 100))
+		dial = int64(pmod(int(dial), dialSize))
 	}
 
 	fmt.Println(strconv.FormatInt(dial, 10))
